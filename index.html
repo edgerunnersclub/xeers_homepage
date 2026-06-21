@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XEERS Eyewear — 안경원을 위한 아이웨어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2EA;        /* warm ivory (A의 따뜻함) */
+    --paper-2:#EDE6D8;
+    --ink:#241D15;          /* deep warm ink (B의 절제) */
+    --ink-soft:#564A3C;
+    --grey:#8C8170;
+    --line:#DBD0BD;
+    --sage:#6F7C60;         /* muted sage 포인트 */
+    --sage-deep:#525E45;
+    --card:#FCF9F2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans KR',sans-serif;
+    background:var(--paper);color:var(--ink);
+    line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .wrap{max-width:520px;margin:0 auto;position:relative;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,242,234,.85);backdrop-filter:blur(14px);
+    padding:17px 24px;display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;
+    letter-spacing:.14em;color:var(--ink);
+  }
+  .logo .dot{color:var(--sage-deep);}
+  .nav-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);}
+
+  /* Hero */
+  .hero{padding:70px 28px 52px;}
+  .hero .idx{
+    font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.26em;
+    color:var(--sage-deep);text-transform:uppercase;
+    display:flex;align-items:center;gap:12px;margin-bottom:28px;
+  }
+  .hero .idx::before{content:"";width:26px;height:1px;background:var(--sage);}
+  /* signature: lens frame motif (A에서) */
+  .frame-motif{display:flex;align-items:center;gap:6px;margin-bottom:26px;}
+  .frame-motif .lens{
+    width:42px;height:33px;border:2.5px solid var(--ink);
+    border-radius:50% 50% 46% 46%;
+    background:linear-gradient(135deg,rgba(111,124,96,.16),transparent);
+  }
+  .frame-motif .bridge{width:12px;height:2.5px;background:var(--ink);border-radius:2px;}
+  .hero h1{
+    font-family:'Noto Serif KR',serif;font-weight:300;
+    font-size:35px;line-height:1.42;letter-spacing:-.02em;color:var(--ink);margin-bottom:22px;
+  }
+  .hero h1 .em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:39px;color:var(--sage-deep);}
+  .hero .lead{font-size:14.5px;color:var(--ink-soft);font-weight:300;max-width:330px;margin-bottom:34px;}
+  .cta-row{display:flex;gap:10px;}
+  .btn{
+    flex:1;display:inline-block;text-decoration:none;text-align:center;
+    padding:14px 18px;border-radius:40px;font-size:13.5px;font-weight:500;
+    letter-spacing:.01em;transition:all .25s ease;
+  }
+  .btn-primary{background:var(--ink);color:var(--paper);}
+  .btn-primary:hover{background:var(--sage-deep);transform:translateY(-1px);}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* Trust strip (A에서) */
+  .trust{
+    background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(3,1fr);padding:28px 16px;text-align:center;
+  }
+  .trust .num{font-family:'Cormorant Garamond',serif;font-size:31px;font-weight:600;color:var(--sage-deep);line-height:1;}
+  .trust .lbl{font-size:10.5px;color:var(--grey);margin-top:8px;letter-spacing:.04em;}
+
+  /* Section */
+  section.block{padding:60px 28px;}
+  .eyebrow{
+    font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--sage-deep);
+    display:flex;align-items:center;gap:12px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--sage);}
+  .sec-title{font-family:'Noto Serif KR',serif;font-weight:300;font-size:26px;line-height:1.55;margin-bottom:16px;letter-spacing:-.01em;}
+  .sec-body{font-size:14px;color:var(--ink-soft);font-weight:300;}
+
+  /* Story */
+  .story{background:var(--paper-2);}
+  .story .pull{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:24px;line-height:1.6;color:var(--ink);margin-top:26px;
+    border-left:2px solid var(--sage);padding-left:20px;
+  }
+  .story .pull .sig{display:block;font-family:'Noto Sans KR';font-style:normal;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-top:16px;}
+
+  /* Collection - gallery list (B에서) */
+  .col-head{margin-bottom:6px;}
+  .piece{
+    border-top:1px solid var(--line);
+    padding:24px 2px;
+  }
+  .piece:last-child{border-bottom:1px solid var(--line);}
+  .piece .meta .no{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--sage-deep);letter-spacing:.1em;}
+  .piece .meta .nm{font-family:'Noto Serif KR',serif;font-weight:400;font-size:20px;margin:4px 0 6px;}
+  .piece .meta .ds{font-size:12.5px;color:var(--grey);font-weight:300;}
+
+  /* Standards */
+  .std{background:var(--ink);color:var(--paper);}
+  .std .eyebrow{color:#BBB09B;}
+  .std .eyebrow::before{background:var(--sage);}
+  .std .sec-title{color:var(--paper);}
+  .std-row{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid rgba(219,208,189,.16);}
+  .std-row:last-child{border-bottom:none;}
+  .std-row .n{font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--sage);line-height:1;}
+  .std-row h4{font-size:15px;font-weight:400;color:var(--paper);margin-bottom:6px;}
+  .std-row p{font-size:13px;color:#A89E8C;font-weight:300;line-height:1.7;}
+
+  /* Contact */
+  .contact{background:var(--paper-2);text-align:center;}
+  .contact .eyebrow{justify-content:center;}
+  .contact h2{font-family:'Noto Serif KR',serif;font-weight:300;font-size:27px;line-height:1.5;margin-bottom:13px;}
+  .contact h2 .em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--sage-deep);}
+  .contact .lead{font-size:13.5px;color:var(--ink-soft);font-weight:300;margin-bottom:28px;}
+  .clist{border-top:1px solid var(--line);text-align:left;margin-bottom:24px;}
+  .clist a,.clist .item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 2px;border-bottom:1px solid var(--line);
+    font-size:13.5px;text-decoration:none;color:var(--ink);transition:padding .25s;
+  }
+  .clist a:hover{padding-left:8px;}
+  .clist .k{color:var(--grey);font-weight:300;}
+  .clist .v{font-weight:400;}
+  .contact .btn-primary{display:block;}
+
+  footer{background:var(--ink);color:#8C8270;text-align:center;padding:38px 28px;}
+  footer .logo{display:block;color:var(--paper);font-size:30px;margin-bottom:12px;letter-spacing:.12em;}
+  footer p{font-size:11px;font-weight:300;letter-spacing:.04em;line-height:1.9;}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+  :focus-visible{outline:1.5px solid var(--sage-deep);outline-offset:3px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">XEERS</div>
+    <div class="nav-tag">Classic Eyewear</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="idx">For Classic</div>
+    <div class="frame-motif" aria-hidden="true">
+      <div class="lens"></div><div class="bridge"></div><div class="lens"></div>
+    </div>
+    <h1>오래가는<br><span class="em">클래식</span> 안경</h1>
+    <p class="lead">과한 장식 대신 비율과 마감으로 말하는 아이웨어. XEERS는 전국 안경원과 함께 성장합니다.</p>
+    <div class="cta-row">
+      <a href="#collection" class="btn btn-primary">컬렉션 보기</a>
+      <a href="#contact" class="btn btn-ghost">입점 문의</a>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust reveal">
+    <div><div class="num">100+</div><div class="lbl">함께하는 안경원</div></div>
+    <div><div class="num">30</div><div class="lbl">시리즈 라인업</div></div>
+    <div><div class="num">10년</div><div class="lbl">A/S 보증</div></div>
+  </div>
+
+  <!-- STORY -->
+  <section class="block story reveal">
+    <div class="eyebrow">Philosophy</div>
+    <h2 class="sec-title">덜어낼수록<br>오래 쓰는 안경</h2>
+    <p class="sec-body">얇은 림, 절제된 곡선, 손끝에 닿는 마감<br>멀리서 눈에 띄기보다 매일 다시 손이 가는 균형을 목표로 합니다.<br>그 균형이 클래식을 만듭니다.</p>
+    <div class="pull">“형태는 비율에서,<br>신뢰는 마감에서 나옵니다.”
+      <span class="sig">XEERS Design Studio</span>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="block" id="collection">
+    <div class="col-head reveal">
+      <div class="eyebrow">Collection</div>
+      <h2 class="sec-title">시그니처 라인업</h2>
+      <p class="sec-body" style="margin-bottom:28px;">대표 모델을 소개합니다. 전체 카탈로그는 입점 시 제공됩니다.</p>
+    </div>
+
+    <div class="piece reveal">
+      <div class="meta"><div class="no">No. 01</div><div class="nm">메이플</div><div class="ds">프랑스산 아케마</div></div>
+    </div>
+
+    <div class="piece reveal">
+      <div class="meta"><div class="no">No. 02</div><div class="nm">와그너</div><div class="ds">경량 와그너</div></div>
+    </div>
+
+    <div class="piece reveal">
+      <div class="meta"><div class="no">No. 03</div><div class="nm">루미너스</div><div class="ds">풀 티타늄 소재</div></div>
+    </div>
+  </section>
+
+  <!-- STANDARDS -->
+  <section class="block std reveal" id="standards">
+    <div class="eyebrow">Standards</div>
+    <h2 class="sec-title">타협하지 않는<br>세 가지 기준</h2>
+    <div class="std-row"><div class="n">01</div><div><h4>정밀 가공</h4><p>국내 공정과 자체 검수를 거친 제품만 출고합니다. 낮은 반품률로 재고 부담을 덜어드립니다.</p></div></div>
+    <div class="std-row"><div class="n">02</div><div><h4>10년 보증</h4><p>경첩·코받침·도금까지 폭넓게 보증하고, 사후 응대를 본사가 책임집니다.</p></div></div>
+    <div class="std-row"><div class="n">03</div><div><h4>다양한 디자인</h4><p>클래식하면서도 새로운 트렌드에 맞게 디자인한 안경을 선보입니다.</p></div></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block contact reveal" id="contact">
+    <div class="eyebrow">Contact</div>
+    <h2>함께할 <span class="em">안경원</span>을<br>찾습니다</h2>
+    <p class="lead">전체 카탈로그를 보내드립니다.</p>
+    <div class="clist">
+      <a href="tel:18776102"><span class="k">전화</span><span class="v">1877-6102 →</span></a>
+      <a href="mailto:sales@xeers.co"><span class="k">이메일</span><span class="v">sales@xeers.co →</span></a>
+      <div class="item"><span class="k">상담 시간</span><span class="v">평일 10:00–18:00</span></div>
+    </div>
+    <a href="tel:18776102" class="btn btn-primary">전화로 문의하기</a>
+  </section>
+
+  <footer>
+    <span class="logo">XEERS</span>
+    <p>클래식 아이웨어 브랜드<br>© 2026 XEERS Eyewear. All rights reserved.</p>
+  </footer>
+
+</div>
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
